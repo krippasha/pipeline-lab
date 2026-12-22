@@ -30,8 +30,8 @@ jobs:
             -t ghcr.io/krippasha/pipeline-lab:${{ github.sha }} app
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
-          with:
-            image-ref: ghcr.io/krippasha/pipeline-lab:${{ github.sha }}
-            severity: CRITICAL
-            exit-code: "1"
+        with:
+          image-ref: ghcr.io/krippasha/pipeline-lab:${{ github.sha }}
+          severity: CRITICAL
+          exit-code: "1"
 
