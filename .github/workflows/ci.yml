@@ -82,3 +82,52 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
+
+  smoke:
+    needs: docker
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull image
+        run: |
+          TAG=sha-${GITHUB_SHA::7}
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          docker pull ghcr.io/krippasha/pipeline-lab:$TAG
+
+      - name: Run container
+        run: |
+          docker run -d --name app -p 8000:8000 ghcr.io/krippasha/pipeline-lab:$TAG
+
+      - name: wait and check
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/health; then
+              echo "App is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "App isnt up"
+          docker logs app
+          exit 1
+
+      - name: check APP_VERSION
+        run: |
+          RESP=$(curl -fsS http://localhost:8000/)
+          echo "Response: $RESP"
+          echo "$RESP" | grep -q "$GITHUB_SHA" || {
+            echo "Expected APP_VERSION=$GITHUB_SHA not found in response"
+            docker logs app
+            exit 1
+          }
