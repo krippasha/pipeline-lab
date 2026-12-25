@@ -14,6 +14,4 @@ def index():
 
 @app.get("/health")
 def health():
-    if os.environ.get("BREAK_HEALTH") == "1":
-        return jsonify(status="broken"), 500
     return jsonify(status='ok')
