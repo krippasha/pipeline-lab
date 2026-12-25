@@ -107,7 +107,7 @@ jobs:
 
       - name: Run container
         run: |
-          docker run -d --name app -p 8000:8000 ghcr.io/krippasha/pipeline-lab:$TAG
+          docker run -d --name app -p 8000:8000 -e BREAK_HEALTH=1   ghcr.io/krippasha/pipeline-lab:$TAG
 
       - name: wait and check
         run: |
