@@ -1,4 +1,4 @@
- import os
+import os
 
 from flask import Flask, jsonify
 
@@ -14,4 +14,4 @@ def index():
 
 @app.get("/health")
 def health():
-    return jsonify(status="broken"),500
+    return jsonify(status="broken"), 500
