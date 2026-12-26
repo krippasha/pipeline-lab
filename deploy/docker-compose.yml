@@ -2,7 +2,7 @@
 # а через Artifactory (виртуальный docker-репозиторий).
 services:
   app:
-    image: localhost:8081/docker/krippasha/pipeline-lab:latest
+    image: localhost:8081/docker-release-local/pipeline-lab:v1.0.0
     container_name: demo-app
     ports:
       - "8080:8000"
