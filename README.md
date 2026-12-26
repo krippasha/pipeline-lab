@@ -13,7 +13,7 @@ task03: Выявил 53 уязвимости уровня HIGH, уязвимос
 task04:
 1. Invalid workflow file - удалил лишние проблеы перед run
 2. ERROR: failed to build: invalid tag - DEMO-APP -> demo-app
-3. 403 Forbidden - добавиk блок логина в ghcr
+3. 403 Forbidden - добавил блок логина в ghcr
 4. скриншот 
 
 task06: 
