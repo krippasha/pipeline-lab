@@ -14,4 +14,6 @@ def index():
 
 @app.get("/health")
 def health():
-    return jsonify(status='ok|\/|')
+    return jsonify(status='ok')
+
+print("Hi there, i'm very very bad release")
